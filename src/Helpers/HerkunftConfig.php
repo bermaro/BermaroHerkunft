@@ -4,8 +4,8 @@ namespace BermaroHerkunft\Helpers;
 
 use IO\Extensions\Constants\ShopUrls;
 use IO\Helper\RouteConfig;
-use IO\Helper\Utils;
 use IO\Services\TemplateService;
+use Plenty\Plugin\Application;
 use Plenty\Plugin\ConfigRepository;
 
 /**
@@ -55,13 +55,17 @@ class HerkunftConfig
     }
 
     /**
-     * Nummer des aktuellen Shops, z. B. 22871 für lackier-bedarf.info
+     * Nummer des aktuellen Shops, z. B. 22871 für lackier-bedarf.info.
+     * Kommt direkt von Plenty und nicht aus dem IO-Plugin: Beim Start des Plugins ist IO noch nicht geladen.
      *
      * @return int
      */
     public function plentyId(): int
     {
-        return (int)Utils::getPlentyId();
+        /** @var Application $app */
+        $app = pluginApp(Application::class);
+
+        return (int)$app->getPlentyId();
     }
 
     /**

@@ -1,5 +1,9 @@
 # Release Notes for BERMARO Attribution
 
+## 1.0.2
+
+- Fixed: startup needed a part of the IO plugin that is not loaded at that point.
+
 ## 1.0.1
 
 - Language texts without quotation marks.
