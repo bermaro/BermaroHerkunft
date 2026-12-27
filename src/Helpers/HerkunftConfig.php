@@ -2,6 +2,8 @@
 
 namespace BermaroHerkunft\Helpers;
 
+use IO\Extensions\Constants\ShopUrls;
+use IO\Helper\RouteConfig;
 use IO\Helper\Utils;
 use IO\Services\TemplateService;
 use Plenty\Plugin\ConfigRepository;
@@ -69,7 +71,21 @@ class HerkunftConfig
      */
     public function istBestellbestaetigung(): bool
     {
-        return strpos((string)TemplateService::$currentTemplate, 'tpl.confirmation') === 0;
+        $vorlage = (string)TemplateService::$currentTemplate;
+        if (strpos($vorlage, 'tpl.confirmation') === 0) {
+            return true;
+        }
+
+        // Ist die Bestellbestätigung mit dem ShopBuilder gebaut, meldet der Shop nur eine
+        // allgemeine Kategorie-Vorlage. Dann entscheidet die Adresse, wie im Shop selbst.
+        if (strpos($vorlage, 'tpl.category') === 0) {
+            /** @var ShopUrls $shopUrls */
+            $shopUrls = pluginApp(ShopUrls::class);
+
+            return (bool)$shopUrls->is(RouteConfig::CONFIRMATION);
+        }
+
+        return false;
     }
 
     /**

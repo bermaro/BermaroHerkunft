@@ -3,7 +3,7 @@
     "namespace"         : "BermaroHerkunft",
     "marketplaceName"   : {"de": "BERMARO Herkunft (eigene Auswertung)", "en": "BERMARO Attribution (own statistics)"},
     "type"              : "template",
-    "version"           : "1.0.0",
+    "version"           : "1.0.1",
     "license"           : "Proprietary",
     "price"             : 0.00,
     "description"       : "Speichert bei Besuchern, die im Cookie-Banner zugestimmt haben, zu jeder Bestellung die Werbequelle in der eigenen Plenty-Datenbank. Es werden keine Daten an Dritte gesendet.",

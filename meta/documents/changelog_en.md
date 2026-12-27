@@ -1,5 +1,11 @@
 # Release Notes for BERMARO Attribution
 
+## 1.0.1
+
+- Language texts without quotation marks.
+- Order confirmation is also detected when built with the ShopBuilder.
+- Duplicate requests are only reported once.
+
 ## 1.0.0
 
 - First version: traffic source per order, only with consent.

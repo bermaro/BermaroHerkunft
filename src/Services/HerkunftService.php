@@ -100,7 +100,11 @@ class HerkunftService
 
         $liste = [];
         foreach ($zeilen as $zeile) {
-            $liste[] = [
+            // Kommt eine Anfrage doppelt an, können zwei gleiche Zeilen entstehen. Ausgegeben wird nur eine.
+            if (isset($liste[(int)$zeile->auftragId])) {
+                continue;
+            }
+            $liste[(int)$zeile->auftragId] = [
                 'auftragId'      => (int)$zeile->auftragId,
                 'plentyId'       => (int)$zeile->plentyId,
                 'datum'          => (string)$zeile->datum,
@@ -116,7 +120,7 @@ class HerkunftService
             ];
         }
 
-        return $liste;
+        return array_values($liste);
     }
 
     /**
