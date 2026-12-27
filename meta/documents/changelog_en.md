@@ -1,5 +1,9 @@
 # Release Notes for BERMARO Attribution
 
+## 1.0.3
+
+- In test mode the stored test entries are written to the Plenty log
+
 ## 1.0.2
 
 - Fixed: startup needed a part of the IO plugin that is not loaded at that point.

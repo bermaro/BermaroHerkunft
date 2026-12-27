@@ -40,6 +40,9 @@ class HerkunftController extends Controller
                     $angaben[$feld] = $request->get($feld, '');
                 }
                 $gespeichert = $herkunftService->speichere($angaben, $config->plentyId(), $config->istTestbetrieb());
+                if ($config->istTestbetrieb()) {
+                    $this->protokolliereTeststand($gespeichert, $herkunftService);
+                }
             }
         } catch (\Throwable $exception) {
             $this->getLogger(__METHOD__)->error('BermaroHerkunft::Log.speicherFehler', ['message' => $exception->getMessage()]);
@@ -49,5 +52,25 @@ class HerkunftController extends Controller
             'Content-Type'  => 'application/json',
             'Cache-Control' => 'no-store'
         ]);
+    }
+
+    /**
+     * Nur im Testbetrieb: schreibt die Test-Einträge von gestern und heute ins Plenty-Log.
+     * Im Test-Set ist die Adresse für den Abruf noch nicht erreichbar, so lässt sich trotzdem prüfen, was gespeichert ist.
+     *
+     * @param bool            $gespeichert
+     * @param HerkunftService $herkunftService
+     */
+    private function protokolliereTeststand(bool $gespeichert, HerkunftService $herkunftService)
+    {
+        $gestern = date('Y-m-d', strtotime('-1 day'));
+        $eintraege = [];
+        foreach ($herkunftService->eintraege($gestern, date('Y-m-d')) as $eintrag) {
+            if ($eintrag['test']) {
+                $eintraege[] = $eintrag;
+            }
+        }
+        // Stufe "error", weil Plenty niedrigere Stufen ohne eigene Freischaltung nicht anzeigt
+        $this->getLogger(__METHOD__)->error('BermaroHerkunft::Log.teststand', ['jetztGespeichert' => $gespeichert, 'eintraege' => $eintraege]);
     }
 }
