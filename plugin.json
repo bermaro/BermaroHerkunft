@@ -1,0 +1,38 @@
+{
+    "name"              : "BermaroHerkunft",
+    "namespace"         : "BermaroHerkunft",
+    "marketplaceName"   : {"de": "BERMARO Herkunft (eigene Auswertung)", "en": "BERMARO Attribution (own statistics)"},
+    "type"              : "template",
+    "version"           : "1.0.0",
+    "license"           : "Proprietary",
+    "price"             : 0.00,
+    "description"       : "Speichert bei Besuchern, die im Cookie-Banner zugestimmt haben, zu jeder Bestellung die Werbequelle in der eigenen Plenty-Datenbank. Es werden keine Daten an Dritte gesendet.",
+    "shortDescription"  : {"de": "Werbequelle je Bestellung, nur mit Zustimmung und nur im eigenen System", "en": "Traffic source per order, only with consent and only in our own system"},
+    "categories"        : ["3527"],
+    "author"            : "BERMARO GmbH",
+    "email"             : "mail@bermaro.com",
+    "phone"             : "+49 961 9304937",
+    "keywords"          : ["herkunft", "kampagne", "auswertung"],
+    "require"           : {
+        "IO"    : ">=5.0.0",
+        "Ceres" : ">=5.0.0"
+    },
+    "platform"          : {
+        "php": ">=7.3 <8.1"
+    },
+    "serviceProvider"   : "BermaroHerkunft\\Providers\\BermaroHerkunftServiceProvider",
+    "javaScriptFiles"   : [],
+    "containers"        : [],
+    "dataProviders"     : [
+        {
+            "key"                    : "BermaroHerkunft\\Containers\\SkriptContainer",
+            "name"                   : "BERMARO Herkunft: Skript",
+            "description"            : "Merkt sich nach der Zustimmung die Werbequelle und speichert sie auf der Bestellbestätigung zur Bestellung.",
+            "defaultLayoutContainer" : "Ceres::Script.AfterScriptsLoaded"
+        }
+    ],
+    "dependencies"      : [],
+    "runOnBuild"        : [
+        "BermaroHerkunft\\Migrations\\TabelleAnlegen"
+    ]
+}
